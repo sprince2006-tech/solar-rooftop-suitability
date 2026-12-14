@@ -1,0 +1,126 @@
+:root {
+  --primary: #1f6f5c;
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --surface: #ffffff;
+  --background: #f3f6f4;
+  --success: #2f855a;
+  --danger: #c53030;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Top bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.navbar-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.navbar-tag {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Page layout */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.intro h1 {
+  margin-bottom: 0.25rem;
+}
+
+.intro p {
+  color: var(--muted);
+}
+
+/* Service cards */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.status-card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #a0aec0;
+}
+
+.status-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.status-online {
+  border-left-color: var(--success);
+}
+
+.status-offline {
+  border-left-color: var(--danger);
+}
+
+.service-url {
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.status-label {
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.status-online .status-label {
+  color: var(--success);
+}
+
+.status-offline .status-label {
+  color: var(--danger);
+}
+
+.status-message {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 1rem;
+  }
+}
