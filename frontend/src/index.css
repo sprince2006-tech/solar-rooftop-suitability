@@ -1,9 +1,11 @@
 :root {
   --primary: #1f6f5c;
+  --primary-dark: #17524a;
   --text: #1f2933;
   --muted: #5f6b7a;
   --surface: #ffffff;
   --background: #f3f6f4;
+  --border: #c9d6d0;
   --success: #2f855a;
   --danger: #c53030;
 
@@ -51,9 +53,19 @@ body {
 
 /* Page layout */
 .container {
-  max-width: 960px;
-  margin: 2rem auto;
+  max-width: 1100px;
+  margin: 1.5rem auto;
   padding: 0 1rem;
+}
+
+.page-heading h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+
+.page-heading p {
+  margin: 0 0 1rem;
+  color: var(--muted);
 }
 
 .intro h1 {
@@ -64,7 +76,76 @@ body {
   color: var(--muted);
 }
 
-/* Service cards */
+/* Map type buttons */
+.map-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.layer-switcher {
+  display: inline-flex;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.layer-button {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.layer-button + .layer-button {
+  border-left: 1px solid var(--primary);
+}
+
+.layer-button:hover {
+  background: #e6f1ed;
+}
+
+.layer-button.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.layer-button.active:hover {
+  background: var(--primary-dark);
+}
+
+.layer-button:focus-visible {
+  outline: 3px solid #90cdb8;
+  outline-offset: -3px;
+}
+
+/* Map */
+.map-wrapper {
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.map-container {
+  width: 100%;
+  height: 70vh;
+  min-height: 420px;
+}
+
+.map-status {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border);
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Service status cards (used on the System page later) */
 .status-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -122,5 +203,9 @@ body {
 @media (max-width: 600px) {
   .navbar {
     padding: 1rem;
+  }
+
+  .map-container {
+    min-height: 360px;
   }
 }
